@@ -1,7 +1,7 @@
 {
   "name": "PRYs To-dos",
   "short_name": "PRYs",
-  "description": "GTD dashboard over the MEMORY.md files of every PRYs repo",
+  "description": "Hoy, Inbox y proyectos de PRYs: un foco a la vez",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,63 @@
   "background_color": "#0d0e10",
   "theme_color": "#0d0e10",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hoy",
+      "short_name": "Hoy",
+      "url": "./",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Procesar inbox",
+      "short_name": "Procesar",
+      "url": "./?tab=triage",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Next",
+      "short_name": "Next",
+      "url": "./?tab=next",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Cómo trabajar",
+      "short_name": "Guía",
+      "url": "./guia.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

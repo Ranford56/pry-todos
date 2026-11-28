@@ -1,0 +1,14 @@
+[Unit]
+Description=PRY-TODOS local web app
+
+[Service]
+Type=simple
+WorkingDirectory=%h/PRYs/PRY-TODOS
+Environment=TODOS_HOST=127.0.0.1
+Environment=TODOS_PORT=8765
+ExecStart=/usr/bin/python3 %h/PRYs/PRY-TODOS/todos.py serve
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

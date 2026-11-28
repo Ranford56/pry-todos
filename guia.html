@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f1ec" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Cómo trabajar</title>
+<style>
+:root { --bg:#0d0e10; --panel:#16171a; --card:#1c1d21; --line:#2a2c31; --fg:#f3f4f6; --dim:#8b9098;
+  --acc:#d6f56b; --acc-fg:#141807; --inbox:#ff8a80; --next:#d6f56b; --waiting:#f5d76b; --someday:#8fb6ff; color-scheme:dark; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f1f1ec; --panel:#fafaf7; --card:#ffffff; --line:#dcdcd4; --fg:#16171a; --dim:#5f636b;
+    --acc:#c9ee55; --inbox:#d1453b; --next:#5b7d00; --waiting:#9a7300; --someday:#2f5fd0; color-scheme:light; }
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color:inherit; }
+.bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:12px 16px;
+  padding-top:max(12px, env(safe-area-inset-top)); background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.bar a.back { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border-radius:999px;
+  background:var(--acc); color:var(--acc-fg); font-weight:650; text-decoration:none; }
+.bar b { font-size:15px; }
+main { max-width:760px; margin:0 auto; padding:28px 16px 80px; }
+h1 { margin:0; font-size:clamp(30px, 6vw, 44px); line-height:1.1; letter-spacing:-.03em; }
+.lede { margin:12px 0 0; color:var(--dim); font-size:17px; }
+.toc { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 8px; }
+.toc a { padding:6px 13px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--fg);
+  font-size:14px; text-decoration:none; }
+section { margin-top:40px; }
+h2 { margin:0 0 12px; font-size:23px; letter-spacing:-.01em; }
+h3 { margin:22px 0 8px; font-size:17px; }
+p { margin:10px 0; }
+.dim { color:var(--dim); }
+.card { margin:14px 0; padding:16px 18px; border:1px solid var(--line); border-radius:20px; background:var(--card); }
+.card.acc { border-left:4px solid var(--acc); }
+.rules { display:grid; gap:10px; margin:16px 0; padding:0; list-style:none; counter-reset:r; }
+.rules li { position:relative; padding:14px 16px 14px 56px; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.rules li::before { counter-increment:r; content:counter(r); position:absolute; left:16px; top:14px; width:28px; height:28px;
+  border-radius:50%; display:grid; place-items:center; background:var(--acc); color:var(--acc-fg); font-weight:800; font-size:14px; }
+.day { margin:14px 0; padding:0; list-style:none; border-left:2px solid var(--line); }
+.day li { position:relative; margin:0 0 16px; padding-left:20px; }
+.day li::before { content:""; position:absolute; left:-7px; top:8px; width:12px; height:12px; border-radius:50%; background:var(--acc); }
+.day time { display:block; color:var(--next); font-size:13px; font-weight:750; letter-spacing:.04em; text-transform:uppercase; }
+.lists { display:grid; gap:10px; margin:14px 0; }
+@media (min-width:640px) { .lists { grid-template-columns:1fr 1fr; } }
+.list { padding:14px 16px; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.list b { display:inline-block; padding:1px 10px; border-radius:999px; font-size:13px;
+  color:var(--c); background:color-mix(in srgb, var(--c) 15%, transparent); }
+.list p { margin:8px 0 0; font-size:15px; }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+th, td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { color:var(--dim); font-size:13px; font-weight:650; }
+kbd { display:inline-block; min-width:24px; padding:1px 7px; border:1px solid var(--line); border-bottom-width:2px;
+  border-radius:7px; background:var(--panel); font:600 13px/1.5 ui-monospace, monospace; text-align:center; }
+.trap { display:grid; gap:4px; }
+.trap b { color:var(--inbox); }
+.trap span { color:var(--fg); }
+.metrics { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+@media (min-width:640px) { .metrics { grid-template-columns:repeat(4, 1fr); } }
+.metric { padding:14px; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.metric strong { display:block; font-size:28px; line-height:1; letter-spacing:-.03em; }
+.metric span { display:block; margin-top:6px; color:var(--dim); font-size:13px; }
+footer { margin-top:48px; color:var(--dim); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="./">← Volver a Hoy</a><b>Cómo trabajar</b></div>
+<main>
+  <h1>Un foco, tres en curso, todo lo demás capturado</h1>
+  <p class="lede">Terminas mucho trabajo: el problema es repartirlo entre demasiados proyectos el mismo día.
+    Esta guía es el sistema para atacarlo todo sin saltar de proyecto en proyecto.</p>
+  <nav class="toc" aria-label="Secciones">
+    <a href="#reglas">Las 5 reglas</a><a href="#dia">Tu día</a><a href="#semana">Tu semana</a>
+    <a href="#app">Usar la app</a><a href="#trampas">Cuando te dispersas</a><a href="#movil">En el móvil</a>
+    <a href="#medir">¿Funciona?</a>
+  </nav>
+
+  <section id="reglas">
+    <h2>Las 5 reglas</h2>
+    <ol class="rules">
+      <li><b>Un proyecto de trabajo en foco por bloque.</b> Lo eliges en <b>Hoy</b> y no lo cambias hasta el
+        descanso. Para cambiar, la app te pide primero dejar tu punto de control.</li>
+      <li><b>Máximo 3 tareas en curso.</b> Lo empezado y sin terminar es lo que más cansa. Para empezar
+        una cuarta tienes que terminar o pausar otra.</li>
+      <li><b>Lo que llega se captura, no se atiende.</b> Correo, mensajes, ideas: van al Inbox en 10 segundos
+        y vuelves a tu foco. Se deciden después, en el horario de triage.</li>
+      <li><b>Todo lo que tiene fecha lleva Vence.</b> Pagos, plazos, renovaciones. La app te los muestra
+        3 días antes en <b>Vence pronto</b>, sin que cambies de foco.</li>
+      <li><b>Mejorar la herramienta no es trabajar.</b> PRY-TODOS está congelado hasta el 26 de diciembre:
+        las ideas para la app van a su Someday.</li>
+    </ol>
+  </section>
+
+  <section id="dia">
+    <h2>Tu día</h2>
+    <ul class="day">
+      <li><time>Al empezar · 5 min</time>Abre <b>Hoy</b>. Mira primero <b>Vence pronto</b> y resuelve lo que
+        vence hoy. Confirma tu foco (o elige uno) y deja hasta 3 tareas en curso con <b>Empezar</b>.</li>
+      <li><time>Bloque de foco · 90 min</time>Solo el proyecto en foco. Usa el pomodoro de tu barra.
+        Si aparece algo de otro proyecto: <b>+ Nueva tarea</b> o <kbd>+</kbd> en el móvil, al Inbox, y sigues.
+        Con Claude: una sesión, un proyecto.</li>
+      <li><time>13:00 · Triage · 15 min</time>Correo en Sealwax: lo que pide algo de ti se vuelve tarea (con
+        Vence si tiene fecha). Luego <b>Procesar inbox</b> hasta dejarlo en cero.</li>
+      <li><time>Bloque de foco · 90 min</time>El mismo foco de la mañana, o uno nuevo si lo terminaste.
+        Cambiar a media tarde está bien si es una decisión, no un reflejo.</li>
+      <li><time>17:00 · Triage · 15 min</time>Igual que a mediodía. Lo urgente de verdad se hace ahora; lo
+        demás espera a mañana en Next.</li>
+      <li><time>Al cerrar · 5 min</time>Marca lo terminado. Pausa lo que no acabaste. En tu foco, <b>Guardar
+        punto</b>: dónde quedaste y el siguiente paso concreto. Mañana empiezas sin reconstruir el contexto.</li>
+      <li><time>Noche o fin de semana</time>Tu proyecto personal de la semana (uno: Entre Medios, Rimu o el
+        que elijas el viernes). Los demás proyectos personales esperan en Aplazados.</li>
+    </ul>
+  </section>
+
+  <section id="semana">
+    <h2>Tu semana · viernes, 45 min</h2>
+    <div class="card acc">
+      <h3 style="margin-top:0">1 · Administración personal (15 min)</h3>
+      <p>Proyecto <b>Correo</b>: pagos, suscripciones, cuentas, familia. Paga lo que vence la semana que viene
+        y pon Vence a lo que tenga fecha. Así no vuelven los cobros rechazados ni el almacenamiento lleno.</p>
+      <h3>2 · Revisión semanal (20 min)</h3>
+      <p>Recorre <b>Waiting</b>: ¿a quién hay que perseguir? Escribe o mueve a Next lo que ya se destrabó.
+        Mira <b>Next</b> por proyecto y quita lo que ya no importa.</p>
+      <h3>3 · Elegir la semana que viene (10 min)</h3>
+      <p>Un proyecto de trabajo en foco y un proyecto personal. Todo lo demás: <b>Aplazar</b>. Aplazar no
+        borra nada; solo saca el proyecto de tu vista hasta que lo reanudes.</p>
+      <p class="dim">Una vez al mes, abre Someday: promueve lo que ahora sí harás y marca como hecho o
+        descartado lo que ya no harás.</p>
+    </div>
+  </section>
+
+  <section id="app">
+    <h2>Usar la app</h2>
+    <h3>Hoy</h3>
+    <p>Es la portada. Arriba, dos números: <b>tareas en curso</b> (meta: 3 o menos) y <b>proyectos tocados
+      hoy</b> (meta: 3 o menos; cuenta los proyectos donde terminaste algo hoy). En el centro, tu proyecto en
+      foco con su siguiente paso y <b>todas sus tareas</b>: en curso, Next e Inbox primero; Waiting y Someday,
+      plegadas. Debajo, <b>Vence pronto</b> con lo que vence en 3 días o menos de cualquier proyecto.</p>
+    <h3>Elegir y cambiar de foco</h3>
+    <p>Sin foco, Hoy te muestra los proyectos ordenados por tareas en curso y próximas: pulsa <b>Elegir
+      foco</b>. Para cambiar, <b>Cambiar foco</b>: antes de soltar el actual, la app abre <b>Guardar punto</b>
+      (dónde quedaste, por qué importa, siguiente paso). Si no puedes escribir dónde quedaste, probablemente
+      no es momento de cambiar. El foco y los aplazados se recuerdan en cada navegador.</p>
+    <h3>Empezar y pausar</h3>
+    <p>Cada tarea tiene <b>Empezar</b>. Con 3 en curso, la app no deja empezar otra: termina o pulsa
+      <b>Pausar</b> en una. Una PR que espera la verificación no está en curso: va a Waiting.</p>
+    <h3>Las listas</h3>
+    <div class="lists">
+      <div class="list" style="--c:var(--inbox)"><b>Inbox</b><p>Capturado sin decidir. Debe quedar en cero
+        dos veces al día.</p></div>
+      <div class="list" style="--c:var(--next)"><b>Next</b><p>Comprometido y con la próxima acción clara.
+        Lo que haces cuando estás en ese proyecto.</p></div>
+      <div class="list" style="--c:var(--waiting)"><b>Waiting</b><p>Depende de otra persona o de un proceso
+        (CI, aprobación, respuesta). Se revisa el viernes.</p></div>
+      <div class="list" style="--c:var(--someday)"><b>Someday</b><p>Ideas y cosas sin compromiso. No compiten
+        por tu atención. Se revisa una vez al mes.</p></div>
+    </div>
+    <h3>Procesar inbox</h3>
+    <p>Botón en Hoy y en Inbox. Te muestra una tarea a la vez; decides y pasa a la siguiente.</p>
+    <table>
+      <tr><th>Tecla</th><th>Qué hace</th></tr>
+      <tr><td><kbd>N</kbd></td><td>Next: lo vas a hacer y sabes cuál es el primer paso.</td></tr>
+      <tr><td><kbd>W</kbd></td><td>Waiting: depende de alguien más.</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Someday: no ahora.</td></tr>
+      <tr><td><kbd>D</kbd></td><td>Hecha o descartada: tomaba menos de 2 minutos (hazla ya) o ya no importa.</td></tr>
+      <tr><td><kbd>→</kbd></td><td>Saltar por ahora.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Terminar.</td></tr>
+    </table>
+    <h3>Capturar</h3>
+    <p><b>+ Nueva tarea</b>: título corto (máximo 50 caracteres), el resultado esperado como descripción,
+      el proyecto y, si tiene fecha, <b>Vence</b>. Va al Inbox. Para cambiar la fecha de una tarea existente:
+      <b>Editar</b>.</p>
+    <h3>Buscar y proyectos</h3>
+    <p><kbd>Ctrl</kbd> <kbd>K</kbd> busca tareas y proyectos. En la barra lateral (o las pastillas en el móvil)
+      puedes abrir cualquier proyecto sin cambiar tu foco: útil para consultar, no para ponerte a trabajar ahí.</p>
+  </section>
+
+  <section id="trampas">
+    <h2>Cuando te dispersas</h2>
+    <p class="dim">Tus patrones habituales y qué hacer en el momento.</p>
+    <div class="card trap"><b>«Voy a mejorar la app / el flujo / la herramienta»</b>
+      <span>Anótalo en Someday de PRY-TODOS y vuelve a tu foco. Congelado hasta el 26/12.</span></div>
+    <div class="card trap"><b>Llega un correo de un compañero pidiendo algo</b>
+      <span>Al Inbox con Vence si tiene fecha. Solo lo atiendes ya si bloquea a alguien hoy; entonces 15 min
+        y vuelves.</span></div>
+    <div class="card trap"><b>«Solo reviso rápido otro proyecto»</b>
+      <span>Ábrelo para consultar si hace falta, pero no pulses Empezar ahí. Si de verdad hay que cambiar,
+        Cambiar foco y deja tu punto.</span></div>
+    <div class="card trap"><b>Tienes muchas cosas a medias</b>
+      <span>La app te frena en 3. Elige: termina la más cercana a estar lista y pausa las demás con su
+        siguiente paso escrito.</span></div>
+    <div class="card trap"><b>Un proyecto personal te llama en horario de trabajo</b>
+      <span>Captúralo y déjalo para la noche. El proyecto personal tiene su franja; no compite con el foco.</span></div>
+    <div class="card trap"><b>Se te pasan pagos y renovaciones</b>
+      <span>Cada aviso con fecha se vuelve tarea con Vence en el triage. El viernes, 15 min de administración.</span></div>
+  </section>
+
+  <section id="movil">
+    <h2>En el móvil</h2>
+    <p><b>Instalar:</b> en Android con Chrome, menú ⋮ → <b>Instalar app</b>. En iPhone con Safari,
+      Compartir → <b>Añadir a pantalla de inicio</b>. Se abre a pantalla completa, como una app.</p>
+    <p><b>Accesos directos:</b> mantén pulsado el icono para ir directo a Hoy, Procesar inbox, Next o esta guía.</p>
+    <p><b>Sin conexión:</b> abre con los últimos datos guardados; los cambios que hagas desde la web se aplican
+      en tu PC en unos 5 minutos (verás «⏳ pendiente» mientras tanto).</p>
+    <p><b>Abajo</b> tienes Hoy, Inbox, el botón <kbd>+</kbd> para capturar, Next, Waiting y Someday. El triage del
+      Inbox funciona con toques: cada decisión es un botón grande.</p>
+  </section>
+
+  <section id="medir">
+    <h2>¿Funciona?</h2>
+    <p>Revisa estos números el <b>viernes 11 de diciembre</b>. Antes de este sistema tocabas 10–15
+      proyectos al día y tenías 14 tareas en curso.</p>
+    <div class="metrics">
+      <div class="metric"><strong>≤ 3</strong><span>proyectos tocados al día</span></div>
+      <div class="metric"><strong>≤ 3</strong><span>tareas en curso</span></div>
+      <div class="metric"><strong>&lt; 10</strong><span>en Inbox al cerrar el día</span></div>
+      <div class="metric"><strong>0</strong><span>pagos vencidos</span></div>
+    </div>
+    <p>Si los números mejoran, sigue igual. Si no, ajusta los hábitos (horarios, foco semanal) antes de
+      tocar la app.</p>
+  </section>
+
+  <footer>PRYs · guía de trabajo · 28 nov 2026. Punto de partida: 3 tareas en curso, Inbox en cero, pagos con
+    fecha. Foco sugerido para esta semana: Gestión documental electrónica (SYSGREv3).</footer>
+</main>
+</body>
+</html>

@@ -17,6 +17,36 @@ MEMORY.md files ──todos.py──▶ todos.db ──▶ local app (todos.py s
   5 minutes and the Claude Code Stop hook runs it after each session. Until then the site shows the edit as "⏳ pendiente".
 * ⟳ on the site re-reads `todos.json`.
 
+## Task and project details
+
+Tasks use a concise title followed by an optional description in `MEMORY.md`:
+
+```markdown
+- [ ] Short task title #next
+  Description: The result this task should deliver.
+  Vence: 2026-12-02
+```
+
+Project display names, goals, and comma-separated grouping tags are stored in that project's `MEMORY.md`:
+
+```markdown
+## Project
+- Name: Business project
+- Description: The final outcome this project is intended to achieve.
+- Tags: Identity, Migration
+```
+
+Edit tasks and project details in the app. Older entries without descriptions remain valid and appear as
+“Descripción pendiente” until completed.
+
+## Hoy: one focus at a time
+
+The app opens on **Hoy**: the focus project with all its open tasks, a **Vence pronto** lane (tasks due within 3 days,
+any project), and two numbers: tasks in progress (max 3; **Empezar** refuses a fourth) and projects touched today.
+Switching focus first opens **Guardar punto de control** (where you stopped, why it matters, next step) for the project
+you leave. **Procesar inbox** shows one Inbox task at a time (N Next · W Waiting · S Someday · D done). Focus and parked
+projects are remembered per browser. How to work with it day to day: `guia.html` (the **?** button).
+
 ## Setup
 
 1. Private repo `Ranford56/pry-todos-data` with one commit (a README is enough). Another name: set `DATA_REPO` in
