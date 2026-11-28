@@ -954,6 +954,14 @@ function renderFocus(items) {
         onclick: () => { showFocusPicker = true; render(); } }) : ''));
 
   const sections = [];
+  const runningElsewhere = S.tasks.filter(t => t.status === 'doing' && projectForTask(t.project).name !== focusName);
+  if (runningElsewhere.length) sections.push(h('section', { className: 'hoy-lane', style: 'margin:0 0 22px',
+    'aria-label': 'En curso en otros proyectos' },
+    h('h2', { textContent: `En curso${focused ? ' en otros proyectos' : ''} · ${runningElsewhere.length}` }),
+    h('p', { textContent: focused
+      ? 'Cuentan para tu límite de 3. Termínalas o pausa las que no vas a tocar en este bloque.'
+      : 'Lo que tienes empezado. Cuenta para tu límite de 3.' }),
+    ...runningElsewhere.map(card)));
   if (focused && !showFocusPicker) sections.push(focusHero(focused, active.length));
   if (!focused || showFocusPicker) sections.push(focusChooser(candidates, focused));
   sections.push(dueLane());
