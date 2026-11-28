@@ -259,6 +259,105 @@ a.icon { color:var(--fg); text-decoration:none; font-weight:700; }
   #stats { grid-column:2; grid-row:1; position:sticky; top:36px; }
   #tasks { grid-column:1; grid-row:1; }
 }
+
+/* ---------- mobile: visual day planner look ---------- */
+.fm { position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; overflow:auto;
+  padding:calc(14px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); background:#0e0d12; color:#f4f2fa; }
+.fm[hidden] { display:none; }
+.fm-top { width:100%; max-width:520px; display:flex; justify-content:space-between; gap:10px; }
+.fm-pill { padding:7px 13px; border-radius:999px; border:0; background:#25232c; color:#dedbe6; font:inherit; font-size:13px; }
+.fm h2 { color:#f4f2fa; margin:22px 0 4px; max-width:520px; text-align:center; font:500 30px/1.15 ui-serif, "Iowan Old Style", Georgia, serif; letter-spacing:-.01em; }
+.fm-sub { color:#a19dab; font-size:13px; text-align:center; }
+.fm-ring { position:relative; width:240px; height:240px; margin:24px 0 8px; flex:none; }
+.fm-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+.fm-ring #fm-arc { transition:stroke-dashoffset .9s linear; }
+.fm-emoji { position:absolute; inset:30px; border-radius:50%; display:grid; place-items:center; font-size:78px;
+  background:hsl(var(--h) 70% 92%); }
+.fm-time { margin:6px 0 16px; font:600 46px/1 ui-monospace, "SF Mono", monospace; letter-spacing:-.02em; }
+.fm-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.fm-btn { min-height:48px; padding:0 22px; border:0; border-radius:999px; background:#25232c; color:#f4f2fa; font:inherit; font-weight:600; }
+.fm-btn.p { background:#f4f2fa; color:#0e0d12; }
+.fm-list { width:100%; max-width:520px; margin-top:26px; }
+.fm-item { display:flex; align-items:center; gap:12px; margin-bottom:8px; padding:10px 12px; border-radius:16px; background:#1c1b22; }
+.fm-item .micon { background:hsl(var(--h) 30% 24%); }
+.fm-item .mcheck { border-color:#4a4753; }
+.micon { width:36px; height:36px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:18px;
+  background:hsl(var(--h) 80% 93%); }
+.mbody { flex:1; min-width:0; }
+.mtitle { font-weight:650; font-size:15px; line-height:1.3; overflow-wrap:anywhere; }
+.mcheck { width:28px; height:28px; flex:none; padding:0; border-radius:50%; border:2px solid var(--line); background:none; display:grid; place-items:center; }
+.mcheck.on { background:var(--acc); border-color:var(--acc); }
+.mcheck.on::after { content:"✓"; color:var(--acc-fg); font-weight:800; font-size:14px; }
+.task .acts .mv.fmbtn { background:var(--acc); color:var(--acc-fg); border-color:var(--acc); }
+dialog.sheet { position:fixed; inset:auto 0 0 0; width:100%; max-width:560px; max-height:88dvh; margin:0 auto; overflow:auto;
+  border-radius:26px 26px 0 0; border-bottom:0; padding:10px 18px calc(20px + env(safe-area-inset-bottom)); }
+.sheet .grab { width:42px; height:5px; margin:0 auto 14px; border-radius:9px; background:var(--line); }
+.sheet-head { display:flex; gap:12px; align-items:flex-start; }
+.sheet-head h2 { margin:0; font:500 22px/1.2 ui-serif, "Iowan Old Style", Georgia, serif; }
+.sheet .desc { margin:10px 0 0; color:var(--dim); font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.sheet .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:12px; color:var(--dim); align-items:center; }
+.sheet-acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
+.sheet-acts button { min-height:50px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--fg); font:inherit; font-weight:600; }
+.sheet-acts button.primary { background:var(--acc); color:var(--acc-fg); border-color:var(--acc); }
+.sheet-acts .wide { grid-column:1 / -1; }
+.sheet-move { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+.sheet-move b { width:100%; color:var(--dim); font-size:12px; font-weight:650; }
+.sheet-move button { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--fg); font:inherit; font-size:14px; }
+.sheet-move button.on { background:var(--acc); color:var(--acc-fg); border-color:var(--acc); font-weight:650; }
+@media (max-width:899px) {
+  :root { --bg:#121116; --panel:#1b1a21; --card:#1f1e26; --line:#2e2c36; --fg:#f2f0f7; --dim:#9a96a3;
+    --acc:#a796ff; --acc-fg:#16131f; --inbox:#ff8f86; --next:#b3a6ff; --waiting:#f3c969; --someday:#8fb6ff;
+    --peach-bg:#3a2619; --peach-fg:#ffb48a; --pink-bg:#3a1c26; --pink-fg:#ff9cb7; --lav-bg:#28233f; --lav-fg:#c4b8ff;
+    --grey-bg:#26252c; --grey-fg:#a9a5b2; }
+  #title { font:500 34px/1.1 ui-serif, "Iowan Old Style", Georgia, serif; letter-spacing:-.01em; }
+  #tasks, #stats { min-width:0; }
+  body.hoy #pills, body.hoy #stats, body.hoy #status { display:none; }
+  #tabs { background:var(--panel); border-color:var(--line); }
+  .mweek { display:flex; justify-content:space-between; gap:4px; margin:2px 0 14px; }
+  .mday { flex:1; display:grid; justify-items:center; gap:3px; padding:7px 0 6px; border-radius:14px; color:var(--dim); font-size:11px; font-weight:600; }
+  .mday b { color:var(--fg); font:500 19px/1 ui-serif, Georgia, serif; opacity:.55; }
+  .mday.today { background:var(--card); box-shadow:0 1px 3px #0000001f; }
+  .mday.today b { opacity:1; }
+  .mday i { height:5px; display:flex; gap:2px; }
+  .mday i span { width:5px; height:5px; border-radius:50%; background:var(--acc); }
+  .m-chips { display:flex; gap:8px; overflow-x:auto; margin:0 -16px 6px; padding:0 16px 4px; scrollbar-width:none; }
+  .m-chip { flex:none; display:inline-flex; align-items:center; min-height:36px; padding:0 13px; border-radius:999px; border:1px solid var(--line);
+    background:var(--card); color:var(--fg); font:inherit; font-size:13px; text-decoration:none; white-space:nowrap; }
+  .m-chip.act { font-weight:650; }
+  .m-chip.warn { color:var(--inbox); border-color:color-mix(in srgb, var(--inbox) 60%, var(--line)); }
+  .mgroup { margin-top:16px; }
+  .mgroup > summary { list-style:none; cursor:pointer; }
+  .mgroup > summary::-webkit-details-marker { display:none; }
+  .mpill { display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:var(--tbg); color:var(--tfg);
+    font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+  .mchev { transition:transform .15s; }
+  .mgroup:not([open]) .mchev { transform:rotate(-90deg); }
+  .peach { --tbg:var(--peach-bg); --tfg:var(--peach-fg); }
+  .pink { --tbg:var(--pink-bg); --tfg:var(--pink-fg); }
+  .lav { --tbg:var(--lav-bg); --tfg:var(--lav-fg); }
+  .grey { --tbg:var(--grey-bg); --tfg:var(--grey-fg); }
+  .mnote { margin:8px 2px 2px; color:var(--dim); font-size:13px; }
+  .mnote b { color:var(--fg); }
+  .mrow { display:flex; align-items:center; gap:12px; margin:8px 0; padding:10px 12px; border-radius:18px; border:1px solid var(--line);
+    background:var(--card); box-shadow:0 1px 2px #0000000f; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .mrow:active { transform:scale(.99); }
+  .mrow.doing { border-color:color-mix(in srgb, var(--acc) 65%, var(--line)); }
+  .mrow.done .mtitle { text-decoration:line-through; color:var(--dim); }
+  .msub { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px; color:var(--dim); font-size:12px; }
+  .msub .chip { padding:0 8px; font-size:11px; }
+  .mplay { width:34px; height:34px; flex:none; display:grid; place-items:center; border:0; border-radius:50%; background:var(--acc); color:var(--acc-fg); font-size:13px; }
+  .micon { background:hsl(var(--h) 30% 24%); }
+  .mempty { margin:8px 2px; color:var(--dim); font-size:13px; }
+  .m-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  #tasks > h2 { font:500 22px/1.2 ui-serif, Georgia, serif; }
+}
+@media (max-width:899px) and (prefers-color-scheme: light) {
+  :root { --bg:#f6f4fb; --panel:#ffffff; --card:#ffffff; --line:#e7e3f0; --fg:#1d1b22; --dim:#77727f;
+    --acc:#8f7cf6; --acc-fg:#ffffff; --inbox:#d9534a; --next:#6d5ae0; --waiting:#a87412; --someday:#3f6fd6;
+    --peach-bg:#ffeadc; --peach-fg:#b0541d; --pink-bg:#ffe4ec; --pink-fg:#b3325a; --lav-bg:#ece8ff; --lav-fg:#5641d6;
+    --grey-bg:#efedf3; --grey-fg:#69656f; }
+  .micon { background:hsl(var(--h) 80% 93%); }
+}
 </style>
 </head>
 <body>
@@ -307,6 +406,8 @@ a.icon { color:var(--fg); text-decoration:none; font-weight:700; }
 </div>
 <nav id="tabs"></nav>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="sheet" class="sheet" aria-label="Acciones de la tarea"><div class="grab"></div><div id="sheetbody"></div></dialog>
+<div id="fm" class="fm" role="dialog" aria-label="Modo foco" hidden></div>
 <dialog id="triagedlg" aria-label="Procesar inbox">
   <form id="triageform" method="dialog">
     <h2>Procesar inbox</h2>
@@ -409,7 +510,7 @@ const saveFocusPreferences = () => {
   store('pry-todos-focus-project', focusName);
   store('pry-todos-parked-projects', JSON.stringify([...parkedProjects]));
 };
-const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat()); return e; };
 const projectMeta = name => S.projects.find(p => p.name === name) || { name, title: name, description: '', tags: [] };
 const projectForTask = name => {
   const source = projectMeta(name);
@@ -452,6 +553,210 @@ const dueChip = t => {
 const doingCount = () => S.tasks.filter(t => t.status === 'doing').length;
 const touchedToday = () => new Set(S.tasks.filter(t => t.done === isoToday())
   .map(t => projectForTask(t.project).name)).size;
+const isMobile = () => matchMedia('(max-width:899px)').matches;
+const EMOJI = [[/ingreso de personal/i, '🪪'], [/^correo/i, '📮'], [/documental|sysgre/i, '🧾'], [/entre medios|bit[aá]cora/i, '📰'],
+  [/herramientas de ti|scripts/i, '🛠️'], [/inventario/i, '💻'], [/soporte erp/i, '🧰'], [/cont[ií]fico/i, '🍽️'], [/fondo rotativo/i, '💸'],
+  [/app roles|graph|apim/i, '🔐'], [/azure|costos/i, '☁️'], [/rimu/i, '🌱'], [/mesa de ayuda|helpdesk/i, '🎧'], [/audiovisual/i, '🎬'],
+  [/devops/i, '⚙️'], [/firmas/i, '✍️'], [/gestor personal/i, '✅'], [/polymarket/i, '📈'], [/bingo/i, '🎱'], [/remates/i, '🔨'],
+  [/vial/i, '🛣️'], [/portafolio/i, '🎨'], [/srigold/i, '📊'], [/seguridad/i, '🛡️'], [/alertas/i, '🚨'], [/oro rosa/i, '💍'],
+  [/xml/i, '🧪'], [/workspace/i, '🗂️'], [/automatizaciones/i, '🤖']];
+const emojiFor = title => (EMOJI.find(([re]) => re.test(title)) || [0, '📌'])[1];
+const hue = text => [...text].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 360;
+const icon = title => h('span', { className: 'micon', style: `--h:${hue(title)}`, textContent: emojiFor(title), ariaHidden: 'true' });
+
+function row(t) {
+  const done = t.status === 'done', queued = t.id.startsWith('p-'), project = projectForTask(t.project);
+  return h('div', { id: 'task-' + t.id, className: 'mrow' + (done ? ' done' : '') + (t.status === 'doing' ? ' doing' : ''),
+    onclick: e => { if (!e.target.closest('button')) openSheet(t); } },
+    icon(project.title),
+    h('div', { className: 'mbody' },
+      h('div', { className: 'mtitle', textContent: t.text }),
+      h('div', { className: 'msub' }, h('span', { textContent: project.title }),
+        t.status === 'doing' ? h('span', { className: 'chip', style: '--c:var(--acc)', textContent: '● en curso' }) : '',
+        dueChip(t), queued ? h('span', { textContent: '⏳ pendiente' }) : '')),
+    t.status === 'doing' ? h('button', { className: 'mplay', type: 'button', ariaLabel: 'Modo foco', textContent: '▶',
+      onclick: () => openFocusMode(t) }) : '',
+    h('button', { className: 'mcheck' + (done ? ' on' : ''), type: 'button', disabled: queued,
+      ariaLabel: done ? 'Marcar como pendiente' : 'Completar',
+      onclick: () => run(b => b.edit(t.id, { status: done ? 'pending' : 'done' })) }));
+}
+
+function openSheet(t) {
+  const done = t.status === 'done', queued = t.id.startsWith('p-'), project = projectForTask(t.project);
+  const act = (label, fn, cls = '') => h('button', { type: 'button', className: cls, textContent: label, disabled: queued,
+    onclick: () => { $('#sheet').close(); fn(); } });
+  $('#sheetbody').replaceChildren(
+    h('div', { className: 'sheet-head' }, icon(project.title), h('div', {}, h('h2', { textContent: t.text }),
+      h('div', { className: 'meta' }, project.title, h('span', { className: 'chip', style: `--c:var(--${listOf(t)})`, textContent: TABS[listOf(t)] }), dueChip(t)))),
+    h('p', { className: 'desc', textContent: t.description || 'Sin descripción' }),
+    h('div', { className: 'sheet-acts' },
+      done ? act('Marcar como pendiente', () => run(b => b.edit(t.id, { status: 'pending' })), 'wide')
+        : t.status === 'doing'
+          ? [act('▶ Modo foco', () => openFocusMode(t), 'primary wide'), act('✓ Hecha', () => run(b => b.edit(t.id, { status: 'done' }))),
+            act('❚❚ Pausar', () => run(b => b.edit(t.id, { status: 'pending' })))]
+          : [act('Empezar', () => startTask(t), 'primary'), act('✓ Hecha', () => run(b => b.edit(t.id, { status: 'done' })))],
+      act('Editar', () => openEditTask(t)), act('Abrir proyecto', () => openFocusProject(project.name))),
+    done ? '' : h('div', { className: 'sheet-move' }, h('b', { textContent: 'Mover a' }),
+      ...LISTS.map(l => h('button', { type: 'button', className: t.list === l ? 'on' : '', textContent: TABS[l], disabled: queued,
+        onclick: () => { $('#sheet').close(); if (t.list !== l) run(b => b.edit(t.id, { list: l })); } }))));
+  $('#sheet').showModal();
+}
+
+// Modo foco: one task, a ring timer, the project's next tasks. The timer lives in this browser only.
+const TIMER_KEY = 'pry-todos-timer', FOCUS_MIN = 25, RING = 2 * Math.PI * 110;
+let fmTaskId = '', fmTick = null;
+const timerGet = () => { try { return JSON.parse(store(TIMER_KEY) || 'null'); } catch { return null; } };
+const timerSet = v => store(TIMER_KEY, JSON.stringify(v));
+const timerLeft = tm => tm.endsAt ? Math.max(0, tm.endsAt - Date.now()) : tm.left;
+const mmss = ms => { const sec = Math.ceil(ms / 1000); return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; };
+function openFocusMode(t) {
+  fmTaskId = t.id;
+  const tm = timerGet();
+  if (!tm || tm.id !== t.id) timerSet({ id: t.id, dur: FOCUS_MIN * 60000, left: FOCUS_MIN * 60000, endsAt: null });
+  $('#fm').hidden = false;
+  document.body.style.overflow = 'hidden';
+  renderFocusMode();
+  clearInterval(fmTick);
+  fmTick = setInterval(tickFocusMode, 1000);
+}
+function closeFocusMode() {
+  $('#fm').hidden = true;
+  document.body.style.overflow = '';
+  clearInterval(fmTick);
+  fmTaskId = '';
+}
+function tickFocusMode() {
+  const tm = timerGet();
+  if (!tm || !fmTaskId) return;
+  const left = timerLeft(tm);
+  $('#fm-time').textContent = mmss(left);
+  $('#fm-arc')?.setAttribute('stroke-dashoffset', RING * (1 - left / tm.dur));
+  if (tm.endsAt && left === 0) {
+    timerSet({ ...tm, left: 0, endsAt: null });
+    navigator.vibrate?.([300, 150, 300]);
+    toast('Se acabó el bloque. ¿Hecha, o 5 minutos más?');
+    renderFocusMode();
+  }
+}
+function toggleTimer() {
+  const tm = timerGet(), left = timerLeft(tm);
+  if (tm.endsAt) timerSet({ ...tm, left, endsAt: null });
+  else if (left === 0) timerSet({ ...tm, dur: FOCUS_MIN * 60000, left: FOCUS_MIN * 60000, endsAt: Date.now() + FOCUS_MIN * 60000 });
+  else timerSet({ ...tm, endsAt: Date.now() + left });
+  renderFocusMode();
+}
+function addFiveMinutes() {
+  const tm = timerGet(), extra = 5 * 60000;
+  timerSet({ ...tm, dur: tm.dur + extra, left: tm.endsAt ? tm.left : timerLeft(tm) + extra, endsAt: tm.endsAt ? tm.endsAt + extra : null });
+  renderFocusMode();
+}
+async function finishFocus() {
+  const id = fmTaskId;
+  if (await run(b => b.edit(id, { status: 'done' }))) {
+    store(TIMER_KEY, '');
+    closeFocusMode();
+    toast('Hecha. Un cambio menos de contexto.');
+  }
+}
+function renderFocusMode() {
+  const t = S.tasks.find(x => x.id === fmTaskId);
+  if (!t) return closeFocusMode();
+  const project = projectForTask(t.project), tm = timerGet(), left = timerLeft(tm), running = Boolean(tm.endsAt);
+  const next = S.tasks.filter(x => x.id !== t.id && x.status !== 'done' && projectForTask(x.project).name === project.name
+    && ['next', 'inbox'].includes(listOf(x))).slice(0, 4);
+  const ring = h('div', { className: 'fm-ring', style: `--h:${hue(project.title)}` });
+  ring.innerHTML = `<svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="none" stroke="#2a2831" stroke-width="14"/>`
+    + `<circle id="fm-arc" cx="120" cy="120" r="110" fill="none" stroke="#a796ff" stroke-width="14" stroke-linecap="round" `
+    + `stroke-dasharray="${RING}" stroke-dashoffset="${RING * (1 - left / tm.dur)}"/></svg>`;
+  ring.append(h('div', { className: 'fm-emoji', textContent: emojiFor(project.title) }));
+  $('#fm').replaceChildren(
+    h('div', { className: 'fm-top' }, h('button', { className: 'fm-pill', type: 'button', textContent: '✕ Cerrar', onclick: closeFocusMode }),
+      h('span', { className: 'fm-pill', textContent: `${emojiFor(project.title)} ${project.title}` })),
+    h('h2', { textContent: t.text }),
+    h('div', { className: 'fm-sub', textContent: running
+      ? 'Concentrado · termina a las ' + new Date(tm.endsAt).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })
+      : left === 0 ? 'Bloque terminado' : `Bloque de ${Math.round(tm.dur / 60000)} min · lo demás puede esperar` }),
+    ring,
+    h('div', { id: 'fm-time', className: 'fm-time', textContent: mmss(left) }),
+    h('div', { className: 'fm-btns' },
+      h('button', { className: 'fm-btn p', type: 'button', onclick: toggleTimer,
+        textContent: running ? '❚❚ Pausar' : left === 0 ? '↺ Otro bloque' : 'Empezar ahora ▶' }),
+      h('button', { className: 'fm-btn', type: 'button', textContent: '+5 min', onclick: addFiveMinutes }),
+      h('button', { className: 'fm-btn', type: 'button', textContent: '✓ Hecha', onclick: finishFocus })),
+    next.length ? h('div', { className: 'fm-list' },
+      h('div', { className: 'fm-sub', style: 'text-align:left;margin-bottom:8px;letter-spacing:.08em', textContent: 'DESPUÉS EN ESTE PROYECTO' }),
+      ...next.map(x => h('div', { className: 'fm-item' }, icon(project.title),
+        h('div', { className: 'mbody' }, h('div', { className: 'mtitle', textContent: x.text })),
+        h('button', { className: 'mcheck', type: 'button', ariaLabel: 'Completar',
+          onclick: () => run(b => b.edit(x.id, { status: 'done' })).then(renderFocusMode) })))) : '');
+}
+
+function weekStrip() {
+  const now = new Date(), monday = new Date(now);
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  return h('div', { className: 'mweek', ariaHidden: 'true' }, ...[...Array(7)].map((_, i) => {
+    const d = new Date(monday); d.setDate(monday.getDate() + i);
+    const iso = d.toLocaleDateString('sv'), n = S.tasks.filter(t => t.done === iso).length;
+    return h('div', { className: 'mday' + (iso === isoToday() ? ' today' : '') }, 'LMXJVSD'[i], h('b', { textContent: d.getDate() }),
+      h('i', {}, ...[...Array(Math.min(3, Math.ceil(n / 5)))].map(() => h('span'))));
+  }));
+}
+
+function mgroup(emoji, label, tasks, tone, note = '', collapsed = false) {
+  return h('details', { className: 'mgroup ' + tone, open: !collapsed },
+    h('summary', {}, h('span', { className: 'mpill' }, `${emoji} ${label} (${tasks.length})`, h('span', { className: 'mchev', textContent: '⌄' }))),
+    note || '', ...(tasks.length ? tasks.map(row) : [h('div', { className: 'mempty', textContent: 'Nada aquí.' })]));
+}
+
+function renderHoyMobile({ focused, candidates, paused, doing, touched, inbox }) {
+  $('#stats').replaceChildren();
+  const now = new Date(), weekday = now.toLocaleDateString('es', { weekday: 'long' });
+  $('#crumb').textContent = 'Hoy · ' + now.toLocaleDateString('es', { day: 'numeric', month: 'long' });
+  $('#title').textContent = weekday[0].toUpperCase() + weekday.slice(1);
+  const chip = (text, opts = {}) => h(opts.href ? 'a' : opts.onclick ? 'button' : 'span',
+    { className: 'm-chip' + (opts.cls ? ' ' + opts.cls : ''), textContent: text, ...(opts.onclick ? { type: 'button' } : {}), ...opts.props });
+  const out = [weekStrip(), h('div', { className: 'm-chips' },
+    chip(`▶ ${doing}/${WIP} en curso`, { cls: doing > WIP ? 'warn' : '' }),
+    chip(`◎ ${touched} ${touched === 1 ? 'proyecto' : 'proyectos'} hoy`, { cls: touched > 3 ? 'warn' : '' }),
+    inbox.length ? chip(`📥 Procesar inbox · ${inbox.length}`, { cls: 'act', onclick: true, props: { onclick: () => openTriage(inbox) } }) : '',
+    focused && !showFocusPicker ? chip('⇄ Cambiar foco', { cls: 'act', onclick: true, props: { onclick: () => { showFocusPicker = true; render(); } } }) : '',
+    chip('? Cómo trabajar', { cls: 'act', href: true, props: { href: 'guia.html' } }))];
+  const running = S.tasks.filter(t => t.status === 'doing');
+  const soon = S.tasks.filter(t => t.status !== 'done' && t.status !== 'doing' && t.due && daysUntil(t.due) <= DUE_SOON)
+    .sort((a, b) => a.due.localeCompare(b.due));
+  if (running.length) out.push(mgroup('▶', 'En curso', running, 'peach'));
+  if (soon.length) out.push(mgroup('⚑', 'Vence pronto', soon, 'pink'));
+  if (focused && !showFocusPicker) {
+    const open = focused.tasks.filter(t => t.status === 'pending' && !soon.includes(t));
+    const byDue = (a, b) => (a.due || '9').localeCompare(b.due || '9');
+    const nowTasks = open.filter(t => ['next', 'inbox'].includes(t.list)).sort(byDue);
+    const later = open.filter(t => ['waiting', 'someday'].includes(t.list)).sort(byDue);
+    const next = focused.context.next || focused.nextTask?.text || '';
+    out.push(mgroup(emojiFor(focused.project.title), focused.project.title, nowTasks, 'lav',
+      next ? h('div', { className: 'mnote' }, h('b', { textContent: 'Siguiente paso · ' }), next) : ''));
+    out.push(h('div', { className: 'm-actions' },
+      chip('💾 Guardar punto', { onclick: true, props: { onclick: () => openContext(focused.project.name) } }),
+      chip('⏸ Aplazar proyecto', { onclick: true, props: { onclick: () => pauseProject(focused.project.name) } })));
+    if (later.length) out.push(mgroup('⏳', 'En espera y algún día', later, 'grey', '', true));
+  } else {
+    out.push(h('details', { className: 'mgroup lav', open: true },
+      h('summary', {}, h('span', { className: 'mpill' }, `◎ ${focused ? '¿A qué cambias?' : 'Elige tu foco'} (${candidates.length})`, h('span', { className: 'mchev', textContent: '⌄' }))),
+      h('div', { className: 'mnote', textContent: focused ? 'Antes de cambiar te pediré dónde quedaste.' : 'Un proyecto para este bloque. Lo demás espera.' }),
+      ...candidates.map(item => h('div', { className: 'mrow', onclick: () => chooseFocus(item.project.name) }, icon(item.project.title),
+        h('div', { className: 'mbody' }, h('div', { className: 'mtitle', textContent: item.project.title }),
+          h('div', { className: 'msub', textContent: 'Siguiente · ' + (item.context.next || item.nextTask?.text || item.running[0]?.text || 'sin paso guardado') })),
+        h('span', { className: 'mplay', textContent: '→' }))),
+      focused ? h('div', { className: 'm-actions' }, chip('Seguir con ' + focused.project.title, { cls: 'act', onclick: true,
+        props: { onclick: () => { showFocusPicker = false; render(); } } })) : ''));
+  }
+  if (paused.length) out.push(h('details', { className: 'mgroup grey' },
+    h('summary', {}, h('span', { className: 'mpill' }, `⏸ Aplazados (${paused.length})`, h('span', { className: 'mchev', textContent: '⌄' }))),
+    ...paused.map(item => h('div', { className: 'mrow', onclick: () => chooseFocus(item.project.name) }, icon(item.project.title),
+      h('div', { className: 'mbody' }, h('div', { className: 'mtitle', textContent: item.project.title }),
+        h('div', { className: 'msub', textContent: 'Toca para reanudarlo como foco' }))))));
+  $('#tasks').replaceChildren(...out);
+}
+
 let toastTimer;
 function toast(message) {
   const el = $('#toast');
@@ -627,6 +932,7 @@ const item = (label, n, on, fn, lead = '') =>
   h('button', { className: 'item' + (on ? ' on' : ''), onclick: fn }, lead, h('span', { textContent: label }), h('span', { className: 'n', textContent: n }));
 
 function render() {
+  document.body.classList.toggle('hoy', tab === 'focus');
   const all = S.tasks;
   projectGroupTags = new Set(S.projects.filter(p => p.title !== p.name && p.description)
     .map(p => p.title.toLocaleLowerCase()));
@@ -755,6 +1061,7 @@ function render() {
 }
 
 function card(t) {
+  if (isMobile()) return row(t);
   const done = t.status === 'done', ls = listOf(t), queued = t.id.startsWith('p-');  // added from the site, not on the PC yet
   const project = projectForTask(proj || t.project);
   return h('div', { id: 'task-' + t.id, className: 'task' + (done ? ' done' : '') + (t.status === 'doing' ? ' doing' : '') },
@@ -777,6 +1084,7 @@ function card(t) {
         onclick: () => t.status === 'doing' ? run(b => b.edit(t.id, { status: 'pending' })) : startTask(t) }),
       done ? '' : Object.assign(h('select', { className: 'mv', disabled: queued, ariaLabel: 'Mover a', onchange: e => run(b => b.edit(t.id, { list: e.target.value })) },
         ...LISTS.map(l => h('option', { value: l, textContent: TABS[l] }))), { value: t.list }),
+      t.status === 'doing' ? h('button', { className: 'mv fmbtn', type: 'button', onclick: () => openFocusMode(t), textContent: '▶ Foco' }) : '',
       h('button', { className: 'mv', disabled: queued, onclick: () => openEditTask(t), textContent: 'Editar' })));
 }
 
@@ -931,6 +1239,7 @@ function renderFocus(items) {
       || b.updated.localeCompare(a.updated) || a.project.title.localeCompare(b.project.title, 'es'));
   const doing = doingCount(), touched = touchedToday();
   const inbox = S.tasks.filter(t => listOf(t) === 'inbox');
+  if (isMobile()) return renderHoyMobile({ focused, candidates, paused, doing, touched, inbox });
   $('#stats').replaceChildren(
     h('div', { className: 'st-head' },
       h('span', { textContent: 'Tu día' }),
@@ -1174,6 +1483,9 @@ $('#contextcancel').onclick = () => $('#contextdlg').close();
 $('#contextdlg').addEventListener('close', () => { pendingFocus = ''; });
 for (const id of ['taskdlg', 'projectdlg', 'searchdlg', 'contextdlg']) $('#' + id).onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
 $('#searchinput').oninput = renderSearch;
+$('#sheet').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
+matchMedia('(max-width:899px)').addEventListener('change', () => render());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#fm').hidden) closeFocusMode(); });
 $('#searchinput').onkeydown = e => {
   if (e.key === 'Enter') {
     const first = $('#searchresults .search-result');
